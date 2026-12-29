@@ -427,6 +427,46 @@ window.quizData = {
       options: ["internet exchange point", "subscriber end point", "ISP end point", "internet end point"],
       ans: 0,
     },
+    {
+      q: "Thời gian khứ hồi RTT (Round-Trip Time) được tính như thế nào?",
+      options: [
+        "Từ lúc gửi một gói tin nhỏ đến khi nhận được phản hồi tương ứng",
+        "Thời gian đẩy toàn bộ các bit của gói tin lên đường truyền",
+        "Thời gian tín hiệu lan truyền một chiều trên liên kết",
+        "Thời gian gói tin nằm trong hàng đợi của router",
+      ],
+      ans: 0,
+    },
+    {
+      q: "Một tệp được truyền qua nhiều liên kết nối tiếp có tốc độ khác nhau. Liên kết nào quyết định thông lượng tối đa của cả tuyến?",
+      options: [
+        "Liên kết đầu tiên tính từ máy gửi",
+        "Liên kết có tốc độ lớn nhất",
+        "Liên kết có tốc độ nhỏ nhất (liên kết thắt cổ chai)",
+        "Liên kết cuối cùng nối vào máy nhận",
+      ],
+      ans: 2,
+    },
+    {
+      q: "Cường độ lưu lượng của một liên kết được tính bằng La/R. Khi giá trị này tiến dần tới 1, điều gì thường xảy ra?",
+      options: [
+        "Độ trễ hàng đợi tăng nhanh vì liên kết gần bão hòa",
+        "Độ trễ hàng đợi giảm về 0",
+        "Độ trễ lan truyền tăng theo cường độ lưu lượng",
+        "Liên kết tự động tăng tốc độ truyền",
+      ],
+      ans: 0,
+    },
+    {
+      q: "Cần gửi F bit thành các segment dài S bit, mỗi segment có thêm 80 bit header. Nếu tốc độ liên kết là R bps, tổng thời gian truyền là bao nhiêu?",
+      options: ["F/R", "F(S + 80)/(RS)", "(F + 80)/R", "(S + 80)/R"],
+      ans: 1,
+    },
+    {
+      q: "Một gói tin dài L bit đi qua một nút store-and-forward với hai liên kết có tốc độ R1 và R2. Bỏ qua các loại trễ khác, tổng thời gian truyền là bao nhiêu?",
+      options: ["L/(R1 + R2)", "L/R1 + L/R2", "(R1 + R2)/L", "2L/(R1 + R2)"],
+      ans: 1,
+    },
   ],
 
   "Chương 2: Tầng Ứng dụng (Application Layer)": [
@@ -760,6 +800,56 @@ window.quizData = {
       options: ["IP Y", "DNS Server không gửi được phản hồi vì phát hiện địa chỉ giả mạo", "IP Z", "DNS Server không phản hồi vì DNS không dùng UDP"],
       ans: 0,
     },
+    {
+      q: "Với HTTP không duy trì kết nối (non-persistent), bỏ qua thời gian truyền dữ liệu, cần bao nhiêu RTT để tải một đối tượng?",
+      options: ["1 RTT", "2 RTT", "3 RTT", "4 RTT"],
+      ans: 1,
+    },
+    {
+      q: "HTTP được xếp vào loại giao thức nào khi mỗi yêu cầu được máy chủ xử lý độc lập và máy chủ không tự lưu trạng thái các yêu cầu trước?",
+      options: ["Stateful", "Connectionless", "Stateless", "Persistent"],
+      ans: 2,
+    },
+    {
+      q: "Thành phần nào không nằm trong request line của một thông điệp HTTP request mà được đặt trong phần header?",
+      options: ["Method", "Host", "Request target", "HTTP version"],
+      ans: 1,
+    },
+    {
+      q: "Cơ chế server push của HTTP/2 được thiết kế chủ yếu để làm gì?",
+      options: [
+        "Nén header để giảm lượng dữ liệu truyền",
+        "Cho phép máy chủ gửi trước tài nguyên mà máy khách có thể sắp cần, giảm thời gian chờ yêu cầu riêng",
+        "Mã hóa toàn bộ nội dung trao đổi",
+        "Lưu trạng thái phiên làm việc của máy khách trên máy chủ",
+      ],
+      ans: 1,
+    },
+    {
+      q: "Thiết bị trung gian giữ bản sao tài nguyên Web để đáp ứng nhanh hơn cho các yêu cầu sau đó được gọi là gì?",
+      options: ["Mail server", "DHCP server", "Proxy server", "NAT gateway"],
+      ans: 2,
+    },
+    {
+      q: "Cho các cặp cổng mặc định: (1) HTTP 80, HTTPS 443; (2) DNS 53, SMTP 25; (3) IMAP 143, POP3 110; (4) FTP 20/21, SSH 22. Có bao nhiêu phát biểu đúng?",
+      options: ["1", "2", "3", "4"],
+      ans: 3,
+    },
+    {
+      q: "Truy vấn DNS đầu tiên của một máy trạm thường được gửi đến loại máy chủ nào?",
+      options: ["Root DNS server", "Local DNS server", "TLD DNS server", "Authoritative DNS server"],
+      ans: 1,
+    },
+    {
+      q: "Xét các phát biểu về HTTP: (a) HTTP/1.1 pipelining vẫn có thể gặp HOL blocking ở tầng ứng dụng; (b) HTTP/2 multiplexes các luồng bằng frame và hỗ trợ HPACK; (c) HTTP/3 chạy trên TCP; (d) HTTP/3 dùng QUIC trên UDP để tránh HOL blocking giữa các luồng ở tầng vận chuyển. Có bao nhiêu phát biểu đúng?",
+      options: ["1", "2", "3", "4"],
+      ans: 2,
+    },
+    {
+      q: "Xét các phát biểu DNS: (a) Resource record gồm Name, Value, Type, TTL; (b) các loại phổ biến gồm A, NS, CNAME, MX với chức năng tương ứng; (c) truy vấn lặp tự tìm kết quả cuối cùng thay cho client, còn truy vấn đệ quy chỉ trả referral; (d) Root trỏ tới TLD, TLD trỏ tới authoritative server, authoritative server lưu record của miền. Có bao nhiêu phát biểu đúng?",
+      options: ["1", "2", "3", "4"],
+      ans: 2,
+    },
   ],
 
   "Chương 3: Tầng Giao vận (Transport Layer)": [
@@ -1062,6 +1152,101 @@ window.quizData = {
       q: "Một đường truyền tốc độ 10 Mbps chỉ có một kết nối TCP, segment dài 1500 bytes và RTT là 150 ms. Với file truyền rất lớn và bộ đệm nhận lớn hơn congestion window, kích thước cửa sổ tối đa có thể bằng bao nhiêu lần kích thước segment?",
       options: ["125", "100", "150", "10"],
       ans: 0,
+    },
+    {
+      q: "TCP phải ngăn bên gửi đưa dữ liệu vào nhanh hơn khả năng tiếp nhận của bên nhận. Cơ chế nào đảm nhiệm việc này?",
+      options: [
+        "Điều khiển tắc nghẽn dựa trên ACK trùng lặp",
+        "Điều khiển luồng: bên nhận quảng bá cửa sổ rwnd trong các segment ACK",
+        "Slow Start",
+        "Checksum",
+      ],
+      ans: 1,
+    },
+    {
+      q: "Sự kiện nào kích hoạt TCP Fast Retransmit mà không cần đợi bộ định thời hết hạn?",
+      options: [
+        "Nhận một ACK có giá trị lớn hơn dự kiến",
+        "Bộ định thời truyền lại vừa được khởi động",
+        "Nhận ba ACK trùng lặp cho cùng một số thứ tự",
+        "Cửa sổ rwnd được thông báo bằng 0",
+      ],
+      ans: 2,
+    },
+    {
+      q: "Một máy chủ UDP cần biết địa chỉ IP và cổng của máy khách đã gửi datagram để phản hồi. Cách thông thường là gì?",
+      options: [
+        "Gọi connect() để thiết lập kết nối trước",
+        "Lấy địa chỉ nguồn do hàm recvfrom() trả về cùng datagram",
+        "Yêu cầu ứng dụng nhúng địa chỉ nguồn vào payload",
+        "Tra địa chỉ nguồn bằng DNS ngược",
+      ],
+      ans: 1,
+    },
+    {
+      q: "TCP nhân đôi khoảng thời gian chờ sau mỗi lần timeout (exponential backoff) chủ yếu nhằm mục đích gì?",
+      options: [
+        "Đo chính xác độ trễ lan truyền",
+        "Bảo đảm mỗi segment chỉ được truyền lại đúng một lần",
+        "Giãn nhịp truyền lại khi nghi ngờ mạng tắc nghẽn để không làm tình trạng nặng thêm",
+        "Đồng bộ bộ định thời giữa hai đầu",
+      ],
+      ans: 2,
+    },
+    {
+      q: "Trong TCP, Sequence Number của một segment biểu thị điều gì?",
+      options: [
+        "Số segment đã được truyền trước đó",
+        "Số byte bên nhận còn có thể tiếp nhận",
+        "Số byte dữ liệu chứa trong segment",
+        "Vị trí của byte dữ liệu đầu tiên trong segment trong dòng byte",
+      ],
+      ans: 3,
+    },
+    {
+      q: "Cửa sổ gửi TCP bị giới hạn đồng thời bởi cwnd và rwnd. Cửa sổ hiệu dụng được xác định như thế nào?",
+      options: ["max(cwnd, rwnd)", "min(cwnd, rwnd)", "cwnd + rwnd", "cwnd - rwnd"],
+      ans: 1,
+    },
+    {
+      q: "Ngoài ghép kênh và tách kênh, UDP còn cung cấp chức năng nào cho tầng ứng dụng?",
+      options: [
+        "Bảo đảm datagram đến đúng thứ tự",
+        "Phát hiện lỗi trên datagram bằng trường checksum",
+        "Truyền lại datagram bị mất",
+        "Điều tiết tốc độ gửi theo khả năng nhận",
+      ],
+      ans: 1,
+    },
+    {
+      q: "Khi TCP chuyển từ Slow Start sang Congestion Avoidance, cwnd thường tăng theo quy luật nào?",
+      options: [
+        "Tăng gấp đôi sau mỗi RTT",
+        "Giữ nguyên",
+        "Tăng khoảng 1 MSS sau mỗi RTT",
+        "Đặt lại về 1 MSS",
+      ],
+      ans: 2,
+    },
+    {
+      q: "Đặc điểm chính của Go-Back-N là gì?",
+      options: [
+        "Bên nhận lưu và sắp xếp mọi gói đến không đúng thứ tự",
+        "Khi mất một gói, bên gửi truyền lại từ gói bị mất trở đi",
+        "Chỉ truyền lại đúng gói bị mất",
+        "Không sử dụng ACK",
+      ],
+      ans: 1,
+    },
+    {
+      q: "TCP sử dụng những trường nào để xác định socket đích khi tách kênh dữ liệu?",
+      options: [
+        "Chỉ Source Port",
+        "Chỉ Destination Port",
+        "Chỉ địa chỉ IP nguồn và đích",
+        "IP nguồn, IP đích, Source Port và Destination Port",
+      ],
+      ans: 3,
     },
   ],
 
@@ -1391,6 +1576,46 @@ window.quizData = {
       options: ["9", "10", "11", "12"],
       ans: 1,
     },
+    {
+      q: "Một máy mới chưa có địa chỉ IP hợp lệ gửi DHCP Discover để tìm máy chủ. Địa chỉ đích IPv4 nào được dùng?",
+      options: ["192.168.1.1", "127.0.0.1", "255.255.255.255", "224.0.0.1"],
+      ans: 2,
+    },
+    {
+      q: "Khi một router cần quyết định cổng ra dựa trên thông tin trong header của gói tin, cấu trúc dữ liệu nào được tra cứu?",
+      options: ["Bảng chuyển tiếp (forwarding table)", "Bảng ARP", "Bảng trạng thái kết nối TCP", "Bộ đệm cổng vào"],
+      ans: 0,
+    },
+    {
+      q: "Khi không gian địa chỉ IPv4 32 bit cạn dần, giải pháp căn cơ và lâu dài là gì?",
+      options: [
+        "Tăng TTL trong IP header",
+        "Chuyển sang IPv6 với không gian địa chỉ 128 bit",
+        "Rút ngắn thời gian thuê DHCP",
+        "Tăng MTU trên mọi đường truyền",
+      ],
+      ans: 1,
+    },
+    {
+      q: "Một gói tin đến cổng ra router nhanh hơn tốc độ đường truyền có thể phát đi. Điều gì xảy ra?",
+      options: [
+        "Gói tin bị trả về cổng vào",
+        "Gói tin xếp hàng gây trễ và có thể bị loại bỏ khi bộ đệm đầy",
+        "Router tự tăng tốc độ đường truyền",
+        "Gói tin được chuyển sang cổng ra bất kỳ đang rảnh",
+      ],
+      ans: 1,
+    },
+    {
+      q: "Trong mô hình chuyển tiếp tổng quát (generalized forwarding), router có thể quyết định hành động bằng cách nào?",
+      options: [
+        "Chỉ tra địa chỉ IP đích",
+        "So khớp nhiều trường trong header của gói tin rồi áp dụng hành động tương ứng",
+        "Chỉ kiểm tra địa chỉ MAC nguồn",
+        "Chọn cổng theo thứ tự gói tin đến",
+      ],
+      ans: 1,
+    },
   ],
 
   "Chương 5: Tầng Mạng - Mặt phẳng điều khiển (Control Plane)": [
@@ -1667,6 +1892,86 @@ window.quizData = {
     {
       q: "An OSPF router receives an LSA whose sequence number matches the sequence number of the LSA already stored. What does the receiving router do?",
       options: ["Ignores the LSA", "Adds it to the database", "Sends a newer LSU update to the source router", "Floods the LSA to the other routers"],
+      ans: 0,
+    },
+    {
+      q: "Trong kiến trúc router, plane nào thực hiện quyết định chuyển tiếp packet dựa trên forwarding table?",
+      options: ["Control Plane", "Management Plane", "Application Plane", "Data Plane"],
+      ans: 3,
+    },
+    {
+      q: "Các thông điệp ICMP được vận chuyển qua mạng theo cách nào?",
+      options: [
+        "Đặt trong payload của IP datagram",
+        "Đóng trong TCP segment",
+        "Đóng trong UDP datagram gửi tới cổng 7",
+        "Truyền trực tiếp trong frame tầng liên kết, không cần IP",
+      ],
+      ans: 0,
+    },
+    {
+      q: "Bộ điều khiển SDN được gọi là tập trung về mặt logic nhưng vẫn có thể đạt độ sẵn sàng cao vì sao?",
+      options: [
+        "Mỗi router có một bộ điều khiển đầy đủ riêng trong phần cứng",
+        "Có thể hiện thực bằng nhiều máy chủ phân tán, nhân bản và đồng bộ trạng thái",
+        "Toàn bộ chức năng luôn chạy trên duy nhất một máy chủ",
+        "Bộ điều khiển không lưu bất kỳ trạng thái nào",
+      ],
+      ans: 1,
+    },
+    {
+      q: "Trong BGP, nếu nhiều tuyến vẫn ngang nhau sau khi so sánh LOCAL-PREF, thuộc tính nào thường được xét tiếp?",
+      options: ["NEXT-HOP", "Độ dài AS-PATH", "Router-ID của bên gửi", "Số hiệu cổng phiên BGP"],
+      ans: 1,
+    },
+    {
+      q: "Mục tiêu chính của kỹ thuật Route Aggregation trong định tuyến IP là gì?",
+      options: [
+        "Tăng số lượng địa chỉ IP có thể sử dụng",
+        "Tăng tốc độ truyền trên mỗi liên kết",
+        "Giảm kích thước bảng định tuyến bằng cách gộp nhiều route",
+        "Loại bỏ nhu cầu sử dụng router",
+      ],
+      ans: 2,
+    },
+    {
+      q: "Trong kiến trúc Internet, mạng riêng do một công ty cung cấp nội dung lớn xây dựng để nối các trung tâm dữ liệu và kết nối trực tiếp với ISP được gọi là gì?",
+      options: [
+        "ISP cấp 1 (Tier-1 ISP)",
+        "Điểm trao đổi Internet (IXP)",
+        "Mạng của nhà cung cấp nội dung (content provider network)",
+        "ISP truy nhập nội vùng",
+      ],
+      ans: 2,
+    },
+    {
+      q: "Nhóm ISP ở đỉnh phân cấp Internet, có phạm vi phủ sóng toàn cầu và cung cấp dịch vụ chuyển tiếp cho các ISP khác mà không phải mua dịch vụ từ nhà cung cấp khác, được gọi là gì?",
+      options: [
+        "ISP cấp 1 (Tier-1 ISP)",
+        "Điểm trao đổi Internet (IXP)",
+        "Mạng truy nhập",
+        "Mạng của nhà cung cấp nội dung",
+      ],
+      ans: 0,
+    },
+    {
+      q: "Một router thông thường hiện thực đầy đủ những tầng nào trong chồng giao thức Internet?",
+      options: [
+        "Chỉ tầng Vật lý và Liên kết dữ liệu",
+        "Tầng Vật lý, Liên kết dữ liệu và Mạng",
+        "Cả năm tầng từ Vật lý đến Ứng dụng",
+        "Chỉ tầng Mạng và Vận chuyển",
+      ],
+      ans: 1,
+    },
+    {
+      q: "Trong Distance Vector, hiện tượng count-to-infinity thường gây ra vấn đề nào?",
+      options: [
+        "Metric của route tăng dần và có thể tạo routing loop",
+        "Mạng hội tụ nhanh hơn",
+        "Bảng định tuyến nhỏ đi",
+        "Các vòng lặp định tuyến bị loại bỏ hoàn toàn",
+      ],
       ans: 0,
     },
   ],
@@ -1956,6 +2261,51 @@ window.quizData = {
       q: "Thuật toán kiểm tra lỗi CRC (Cyclic Redundancy Check) trong khung mạng thường được hiện thực ở tầng nào của mô hình OSI?",
       options: ["Tầng ứng dụng (Application)", "Tầng vật lý (Physical)", "Tầng liên kết dữ liệu (Data Link)", "Tầng mạng (Network)"],
       ans: 2,
+    },
+    {
+      q: "Một switch Ethernet nhận frame có địa chỉ MAC đích đã có trong bảng chuyển mạch. Switch sẽ làm gì?",
+      options: [
+        "Flood frame ra tất cả các cổng còn lại",
+        "Chuyển frame ra cổng được ghi trong entry tương ứng",
+        "Hủy frame vì địa chỉ đích đã được học",
+        "Gửi frame lên router mặc định",
+      ],
+      ans: 1,
+    },
+    {
+      q: "Trường Preamble ở đầu Ethernet frame chủ yếu phục vụ mục đích nào?",
+      options: [
+        "Đồng bộ đồng hồ bên nhận với bên gửi và báo hiệu frame sắp bắt đầu",
+        "Cho biết giao thức tầng trên trong payload",
+        "Phát hiện bit lỗi trong quá trình truyền",
+        "Chứa địa chỉ MAC đích",
+      ],
+      ans: 0,
+    },
+    {
+      q: "Trong mạng có nhiều switch nối vòng, nhược điểm chính của Spanning Tree Protocol là gì?",
+      options: [
+        "Một số liên kết dự phòng bị khóa, làm giảm băng thông khai thác và cấu trúc cần thời gian hội tụ khi thay đổi",
+        "Switch phải chuyển tiếp frame theo IP thay vì MAC",
+        "Bảng MAC phải được nhập thủ công",
+        "Mạng không thể gửi broadcast trong LAN",
+      ],
+      ans: 0,
+    },
+    {
+      q: "Môi trường truyền dẫn nào sau đây là môi trường có định hướng (guided medium)?",
+      options: ["Sóng vô tuyến mặt đất", "Cáp quang", "Sóng vệ tinh", "Hồng ngoại trong không gian tự do"],
+      ans: 1,
+    },
+    {
+      q: "Một node Ethernet 10 Mbps gặp collision lần thứ năm và chọn K = 6. Với slot time 51,2 micro giây, node phải chờ bao lâu trước khi thử lại?",
+      options: ["307,2 micro giây", "204,8 micro giây", "51,2 micro giây", "614,4 micro giây"],
+      ans: 0,
+    },
+    {
+      q: "Hiệu suất cực đại lý thuyết của Slotted ALOHA xấp xỉ bao nhiêu?",
+      options: ["18%", "37%", "50%", "100%"],
+      ans: 1,
     },
   ],
 
@@ -2255,6 +2605,31 @@ window.quizData = {
       options: ["Unicast", "Multicast", "Broadcast", "Anycast"],
       ans: 1,
     },
+    {
+      q: "TDM và FDM chia dung lượng của một kênh truyền chung thành các phần cấp riêng cho từng nút. Hai kỹ thuật này thuộc nhóm giao thức truy nhập nào?",
+      options: [
+        "Phân chia kênh truyền (channel partitioning)",
+        "Truy nhập ngẫu nhiên (random access)",
+        "Luân phiên theo lượt (taking turns)",
+        "Phát hiện và sửa lỗi bit",
+      ],
+      ans: 0,
+    },
+    {
+      q: "Trong FDM, tài nguyên của kênh truyền được chia cho các nút như thế nào?",
+      options: [
+        "Mỗi nút được cấp một dải tần con riêng và có thể truyền liên tục trên dải đó",
+        "Thời gian được chia thành các khe riêng cho từng nút",
+        "Mỗi nút được gán mã riêng và cùng dùng toàn bộ băng tần",
+        "Các nút lần lượt truyền theo thứ tự token",
+      ],
+      ans: 0,
+    },
+    {
+      q: "Xét các nhận định về MAC không dây: (a) thời gian phát hiện collision của CSMA/CD phụ thuộc độ trễ lan truyền khứ hồi; (b) hiệu suất Slotted ALOHA tiến tới 1/e khi số nút lớn và xác suất gửi tối ưu; (c) binary exponential backoff chọn K trong khoảng tăng theo lũy thừa hai; (d) FDMA có thể lãng phí dải tần khi nút không có dữ liệu; (e) lỗi node giữ token có thể làm gián đoạn token passing; (f) Pure ALOHA có hiệu suất cực đại cao hơn Slotted ALOHA. Có bao nhiêu nhận định đúng?",
+      options: ["3", "4", "5", "6"],
+      ans: 2,
+    },
   ],
 
   "Chương 8: Tầng Vật lý và An ninh mạng (Physical & Security)": [
@@ -2546,6 +2921,51 @@ window.quizData = {
     {
       q: "Một nhóm gồm N người cần trao đổi riêng tư theo từng cặp bằng mã hóa khóa đối xứng; mỗi cặp người dùng cần một khóa riêng. Tối thiểu cần bao nhiêu khóa?",
       options: ["N", "N × (N − 1) / 2", "2N", "1"],
+      ans: 1,
+    },
+    {
+      q: "Để tạo và kiểm tra mã xác thực thông điệp HMAC, bên gửi và bên nhận phải cùng nắm giữ yếu tố bí mật nào?",
+      options: [
+        "Khóa đối xứng được chia sẻ trước",
+        "Khóa công khai của bên nhận",
+        "Khóa riêng của bên gửi mà bên nhận không biết",
+        "Giá trị băm của thông điệp",
+      ],
+      ans: 0,
+    },
+    {
+      q: "Trong mật mã học, khi thuật toán mã hóa được công khai, yếu tố nào quyết định khả năng giải mã bản mã trái phép?",
+      options: ["Khóa dùng để mã hóa và giải mã", "Giao thức tầng vận chuyển", "Độ dài bản rõ", "Tốc độ đường truyền"],
+      ans: 0,
+    },
+    {
+      q: "Cách hiệu quả và phổ biến để ký số một thông điệp dài bằng RSA là gì?",
+      options: [
+        "Tính hash của thông điệp rồi ký giá trị hash bằng khóa riêng",
+        "Mã hóa toàn bộ thông điệp bằng khóa đối xứng",
+        "Ký toàn bộ thông điệp bằng khóa công khai của người nhận",
+        "Chỉ ký phần header",
+      ],
+      ans: 0,
+    },
+    {
+      q: "Kẻ tấn công gửi liên tục các segment TCP có cờ SYN nhưng không hoàn tất bắt tay ba bước, làm máy chủ cạn tài nguyên. Đây là kiểu tấn công nào?",
+      options: ["IP spoofing", "SYN flooding (tấn công từ chối dịch vụ)", "Packet sniffing", "Man-in-the-middle"],
+      ans: 1,
+    },
+    {
+      q: "Thuộc tính Confidentiality trong an toàn thông tin đảm bảo điều gì?",
+      options: [
+        "Dữ liệu không bị thay đổi mà không bị phát hiện",
+        "Danh tính người gửi được xác minh",
+        "Chỉ các bên được phép mới có thể đọc nội dung dữ liệu",
+        "Dịch vụ luôn sẵn sàng phục vụ người dùng",
+      ],
+      ans: 2,
+    },
+    {
+      q: "Xét các phát biểu: (a) confidentiality giới hạn người có thể hiểu nội dung thông điệp; (b) authentication bảo đảm thông điệp không bị thay đổi; (c) integrity xác nhận danh tính hai bên; (d) availability giúp người dùng hợp lệ tiếp tục sử dụng dịch vụ và có thể bị đe dọa bởi DoS; (e) mã hóa tự nó luôn bảo đảm integrity và authentication. Có bao nhiêu phát biểu đúng?",
+      options: ["1", "2", "3", "4"],
       ans: 1,
     },
   ],
