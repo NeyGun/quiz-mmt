@@ -63,25 +63,37 @@ function updateSessionStatus() {
         }
     }
 
-    // Tính tổng số câu toàn bộ ngân hàng
-    let grandTotalQuestions = 0;
+    // Tính tổng số câu của 8 chương chính và 5 bộ đề mới
+    let mainTotalQuestions = 0;
+    let deMoiTotalQuestions = 0;
+    const isDeMoiTab = (name) => name.startsWith('🔥');
     for (const ch in quizData) {
-        grandTotalQuestions += quizData[ch].length;
+        if (isDeMoiTab(ch)) deMoiTotalQuestions += quizData[ch].length;
+        else mainTotalQuestions += quizData[ch].length;
     }
-    badgeTotalQuestions.textContent = `${grandTotalQuestions} Câu hỏi toàn bộ`;
+    badgeTotalQuestions.textContent = deMoiTotalQuestions > 0
+        ? `${mainTotalQuestions} Câu (8 chương) · ${deMoiTotalQuestions} Câu Đề mới`
+        : `${mainTotalQuestions} Câu hỏi toàn bộ`;
 
-    // Nạp các chương vào Select box, hiển thị kèm TỔNG SỐ CÂU HỎI của mỗi chương
+    // Nạp các chương vào Select box: ĐƯA 5 Bộ Đề mới HK251-252 LÊN ĐẦU (ưu tiên)
+    const deMoiGroup = document.createElement('optgroup');
+    deMoiGroup.label = '🔥 ƯU TIÊN: Đề mới HK251–252 (5 bộ — 138 câu)';
+    const mainGroup = document.createElement('optgroup');
+    mainGroup.label = '📚 Ôn theo 8 Chương (Xếp theo trang Cheatsheet — 406 câu)';
+
     for (const chapter in quizData) {
         const count = quizData[chapter].length;
         const option = document.createElement('option');
         option.value = chapter;
-        // Hiển thị rõ tổng câu hỏi của mỗi phần theo yêu cầu người dùng
         option.textContent = `${chapter} (${count} câu)`;
-        chapterSelect.appendChild(option);
+        if (isDeMoiTab(chapter)) deMoiGroup.appendChild(option);
+        else mainGroup.appendChild(option);
     }
+    if (deMoiGroup.children.length > 0) chapterSelect.appendChild(deMoiGroup);
+    chapterSelect.appendChild(mainGroup);
 
     autoCheckToggle.checked = session.autoCheck !== false;
-    if (session.chapter === 'ALL' || Object.prototype.hasOwnProperty.call(quizData, session.chapter)) {
+    if (session.chapter === 'ALL' || session.chapter === 'ALL_DE_MOI' || Object.prototype.hasOwnProperty.call(quizData, session.chapter)) {
         chapterSelect.value = session.chapter;
     } else {
         session.chapter = '';
@@ -109,14 +121,25 @@ function updateSessionStatus() {
         }
 
         if (selectedValue === "ALL") {
-            // Gộp tất cả các câu hỏi
+            // Gộp tất cả 8 chương chính
             activeQuestions = [];
             for (const ch in quizData) {
+                if (isDeMoiTab(ch)) continue;
                 quizData[ch].forEach((q, idx) => {
                     activeQuestions.push({ ...q, sectionName: ch, answerKey: `${ch}:${idx}` });
                 });
             }
-            chapterTitle.textContent = "🌟 Toàn Bộ Ngân Hàng Câu Hỏi (Tổng hợp tất cả 8 chương)";
+            chapterTitle.textContent = "🌟 Toàn Bộ Ngân Hàng Câu Hỏi (Tổng hợp 8 chương)";
+        } else if (selectedValue === "ALL_DE_MOI") {
+            // Gộp tất cả 5 bộ Đề mới HK251-252
+            activeQuestions = [];
+            for (const ch in quizData) {
+                if (!isDeMoiTab(ch)) continue;
+                quizData[ch].forEach((q, idx) => {
+                    activeQuestions.push({ ...q, sectionName: ch, answerKey: `${ch}:${idx}` });
+                });
+            }
+            chapterTitle.textContent = "🔥 Toàn Bộ Đề mới HK251–252 (5 chủ đề)";
         } else {
             activeQuestions = quizData[selectedValue].map((q, idx) => ({
                 ...q,
@@ -148,7 +171,10 @@ function updateSessionStatus() {
             block.className = 'question-block';
             block.id = `qblock-${index}`;
 
-            // Meta info (số thứ tự + badge chương nếu xem ALL)
+            const isNewExam = /\[(?:Đề\s+)?HK25[12]\]/.test(qObj.q || '');
+            if (isNewExam) block.classList.add('is-new-exam');
+
+            // Meta info (số thứ tự + badge đề mới + badge chương nếu xem ALL)
             const metaDiv = document.createElement('div');
             metaDiv.className = 'question-meta';
 
@@ -157,7 +183,14 @@ function updateSessionStatus() {
             numSpan.textContent = `Câu ${index + 1} / ${activeQuestions.length}`;
             metaDiv.appendChild(numSpan);
 
-            if (chapterSelect.value === "ALL" && qObj.sectionName) {
+            if (isNewExam) {
+                const hotBadge = document.createElement('span');
+                hotBadge.className = 'badge-hot';
+                hotBadge.textContent = '🔥 Đề mới HK251–252';
+                metaDiv.appendChild(hotBadge);
+            }
+
+            if ((chapterSelect.value === "ALL" || chapterSelect.value === "ALL_DE_MOI") && qObj.sectionName) {
                 const secBadge = document.createElement('span');
                 secBadge.className = 'badge badge-neutral';
                 secBadge.style.fontSize = '11px';
@@ -195,6 +228,14 @@ function updateSessionStatus() {
                 radio.type = 'radio';
                 radio.name = `question-${index}`;
                 radio.value = optIndex;
+
+                // Tránh tự chọn radio khi người dùng đang bôi đen để copy text đáp án
+                label.addEventListener('click', (e) => {
+                    const sel = window.getSelection ? window.getSelection().toString() : '';
+                    if (sel.length > 0) {
+                        e.preventDefault();
+                    }
+                });
 
                 // Khi click vào lựa chọn
                 radio.addEventListener('change', () => {
@@ -330,6 +371,7 @@ function updateSessionStatus() {
                 🎉 <strong>Chính xác!</strong> Đáp án đúng là <strong>${correctLetter}:</strong> ${escapeHtml(correctText)}
                 ${qObj.explain ? `<div class="explanation"><strong>Giải thích:</strong> ${escapeHtml(qObj.explain)}</div>` : ''}
             `;
+            appendCopyButtons(resultDiv, qObj, correctLetter, correctText);
         } else {
             // Highlight đáp án sai người dùng đã chọn bằng màu đỏ
             const selectedLabel = document.getElementById(`label-${qIndex}-${selectedVal}`);
@@ -345,6 +387,7 @@ function updateSessionStatus() {
                 ❌ <strong>Chưa chính xác!</strong> Bạn chọn <strong>${String.fromCharCode(65 + selectedVal)}</strong>. Đáp án đúng phải là <strong>${correctLetter}:</strong> ${escapeHtml(correctText)}
                 ${qObj.explain ? `<div class="explanation"><strong>Giải thích:</strong> ${escapeHtml(qObj.explain)}</div>` : ''}
             `;
+            appendCopyButtons(resultDiv, qObj, correctLetter, correctText);
         }
 
         updateStats();
@@ -373,12 +416,15 @@ function updateSessionStatus() {
         correctTag.textContent = '✔ Đáp án chính xác';
         correctLabel.appendChild(correctTag);
 
+        const correctLetter = String.fromCharCode(65 + correctAns);
+        const correctText = qObj.options[correctAns];
         block.className = 'question-block state-correct';
         resultDiv.className = 'result-box correct show';
         resultDiv.innerHTML = `
-            💡 <strong>Đáp án đúng là:</strong> <strong>${String.fromCharCode(65 + correctAns)}:</strong> ${escapeHtml(qObj.options[correctAns])}
+            💡 <strong>Đáp án đúng là:</strong> <strong>${correctLetter}:</strong> ${escapeHtml(correctText)}
             ${qObj.explain ? `<div class="explanation"><strong>Giải thích:</strong> ${escapeHtml(qObj.explain)}</div>` : ''}
         `;
+        appendCopyButtons(resultDiv, qObj, correctLetter, correctText);
         userAnswers[qIndex] = { ...userAnswers[qIndex], revealed: true };
         if (shouldPersist) persistSession();
     }
@@ -459,6 +505,59 @@ function updateSessionStatus() {
             window.scrollTo({ top: chapterBanner.offsetTop - 20, behavior: 'smooth' });
         }
     });
+
+    // Helper copy text hỗ trợ cả file:// lẫn https://
+    function copyTextToClipboard(text, btn, defaultLabel) {
+        const onSuccess = () => {
+            btn.textContent = '✓ Đã copy!';
+            setTimeout(() => { btn.textContent = defaultLabel; }, 1500);
+        };
+        if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(text).then(onSuccess).catch(() => fallbackCopy(text, onSuccess));
+        } else {
+            fallbackCopy(text, onSuccess);
+        }
+    }
+
+    function fallbackCopy(text, onSuccess) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+            document.execCommand('copy');
+            onSuccess();
+        } catch (err) {
+            console.error('Copy thất bại:', err);
+        }
+        document.body.removeChild(ta);
+    }
+
+    function appendCopyButtons(container, qObj, correctLetter, correctText) {
+        const bar = document.createElement('div');
+        bar.className = 'copy-actions';
+
+        const btnAns = document.createElement('button');
+        btnAns.type = 'button';
+        btnAns.className = 'btn-copy';
+        btnAns.textContent = '📋 Copy đáp án';
+        btnAns.onclick = () => copyTextToClipboard(`${correctLetter}. ${correctText}`, btnAns, '📋 Copy đáp án');
+
+        const btnFull = document.createElement('button');
+        btnFull.type = 'button';
+        btnFull.className = 'btn-copy';
+        btnFull.textContent = '📄 Copy cả câu & giải thích';
+        btnFull.onclick = () => {
+            const fullText = `Câu hỏi: ${qObj.q}\nĐáp án đúng: ${correctLetter}. ${correctText}${qObj.explain ? `\nGiải thích: ${qObj.explain}` : ''}`;
+            copyTextToClipboard(fullText, btnFull, '📄 Copy cả câu & giải thích');
+        };
+
+        bar.appendChild(btnAns);
+        bar.appendChild(btnFull);
+        container.appendChild(bar);
+    }
 
     // Helper escape html
     function escapeHtml(str) {
